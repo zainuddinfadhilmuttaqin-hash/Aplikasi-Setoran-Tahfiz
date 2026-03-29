@@ -1,0 +1,339 @@
+Create a comprehensive Tahfidz (Quran memorization) management application for "Pesantren Darul Ilmi" using React with Tailwind CSS and shadcn/ui components. The app uses the Sabaq-Sabqi-Manzil method.
+
+## TECH STACK
+- React + TypeScript
+- Tailwind CSS + shadcn/ui
+- Recharts for data visualization
+- Local state management (useState, useContext)
+- jsPDF + html2canvas for PDF export
+
+## APP STRUCTURE
+6 main menu items in a beautiful colored sidebar navigation:
+1. 🟢 Data Santri (green)
+2. 🔵 Data Ustadz (blue)  
+3. 🟠 Input Setoran (orange)
+4. 🟣 Laporan Bulanan (purple)
+5. 🔴 Dashboard (red)
+6. ⚙️ Pengaturan (gray)
+
+---
+
+## GLOBAL DATA & CONSTANTS
+
+### ALL 114 SURAH NAMES (use complete list):
+Al-Fatihah, Al-Baqarah, Ali 'Imran, An-Nisa, Al-Ma'idah, Al-An'am, Al-A'raf, Al-Anfal, At-Tawbah, Yunus, Hud, Yusuf, Ar-Ra'd, Ibrahim, Al-Hijr, An-Nahl, Al-Isra, Al-Kahf, Maryam, Ta-Ha, Al-Anbiya, Al-Hajj, Al-Mu'minun, An-Nur, Al-Furqan, Ash-Shu'ara, An-Naml, Al-Qasas, Al-Ankabut, Ar-Rum, Luqman, As-Sajdah, Al-Ahzab, Saba, Fatir, Ya-Sin, As-Saffat, Sad, Az-Zumar, Ghafir, Fussilat, Ash-Shura, Az-Zukhruf, Ad-Dukhan, Al-Jathiyah, Al-Ahqaf, Muhammad, Al-Fath, Al-Hujurat, Qaf, Adh-Dhariyat, At-Tur, An-Najm, Al-Qamar, Ar-Rahman, Al-Waqi'ah, Al-Hadid, Al-Mujadila, Al-Hashr, Al-Mumtahanah, As-Saf, Al-Jumu'ah, Al-Munafiqun, At-Taghabun, At-Talaq, At-Tahrim, Al-Mulk, Al-Qalam, Al-Haqqah, Al-Ma'arij, Nuh, Al-Jinn, Al-Muzzammil, Al-Muddaththir, Al-Qiyamah, Al-Insan, Al-Mursalat, An-Naba, An-Nazi'at, Abasa, At-Takwir, Al-Infitar, Al-Mutaffifin, Al-Inshiqaq, Al-Buruj, At-Tariq, Al-A'la, Al-Ghashiyah, Al-Fajr, Al-Balad, Ash-Shams, Al-Layl, Ad-Duha, Ash-Sharh, At-Tin, Al-Alaq, Al-Qadr, Al-Bayyinah, Az-Zalzalah, Al-Adiyat, Al-Qari'ah, At-Takathur, Al-Asr, Al-Humazah, Al-Fil, Quraysh, Al-Ma'un, Al-Kawthar, Al-Kafirun, An-Nasr, Al-Masad, Al-Ikhlas, Al-Falaq, An-Nas
+
+### KELAS OPTIONS: 7, 8, 9, 10, 11, 12
+### KELAS HALAQAH OPTIONS: Halaqah A, Halaqah B, Halaqah C, Halaqah D, Halaqah E
+
+---
+
+## MENU 1: DATA SANTRI
+
+### Features:
+- Full CRUD (Add, Edit, Delete) with modal dialogs
+- Filter by Kelas (7-12) and search by name
+- Sortable table
+
+### Table columns:
+No | Nama Santri | Jenis Kelamin | Kelas | Kelas Halaqah | NISN | Ustadz Pengampu | Nama Orangtua | No WA Orangtua | Aksi
+
+### Generate exactly 50 dummy santri with varied data:
+- Names: mix of Islamic male/female names (Aisyah, Fatimah, Zainab, Khadijah, Maryam, Hafsah, dll for female; Ahmad, Muhammad, Abdullah, Umar, Ali, Hasan, dll for male)
+- Random kelas: 7-12
+- Random kelas halaqah: Halaqah A-E
+- NISN: 10-digit random number
+- Assigned to one of 5 ustadz
+- Parent names and WA numbers (+62xxx format)
+
+### Dummy Santri Data (generate 50 entries):
+Use these name patterns and create full list:
+Male names pool: Ahmad Fauzi, Muhammad Rizki, Abdullah Hakim, Umar Faruq, Ali Murtadho, Hasan Basri, Husain Latif, Yusuf Mansur, Ibrahim Khalil, Ismail Rasyid, Dawud Sholeh, Sulaiman Fikri, Isa Mubarak, Yahya Tholib, Idris Zahid, Nuh Sabar, Musa Zainuddin, Ilyas Baqir, Khidir Wafa, Zakaria Amin, Luqman Hakim, Daud Hafidz, Sholeh Muttaqin, Faris Maulana, Bilal Akbar, Hamzah Tsabit, Ja'far Shadiq, Zaid Mubarak, Khalid Siddiq, Tariq Ghifari, Anas Mufid, Mu'adz Fathir, Salman Farisi, Jabir Zahid, Ubay Tholib, Ammar Muttaqin, Miqdad Hafidz, Shuhaib Sholeh, Bara'ah Zain, Khabbab Amin
+Female names pool: Aisyah Nur, Fatimah Zahra, Zainab Sholehah, Khadijah Nur, Maryam Hafidzah, Hafsah Muttaqin, Ummu Kultsum, Ruqayyah Salimah, Asma Binti, Sumayyah Syahidah, Ramlah Sholehah, Umaimah Thoyyibah, Hindun Muttaqin, Safiyyah Hafidzah, Juwairiyyah Nur, Maimonah Sholehah, Lubabah Zahidah, Khawlah Muttaqin, Nusaibah Hafidzah, Ummu Aiman
+
+---
+
+## MENU 2: DATA USTADZ
+
+### Features:
+- Full CRUD with modal dialogs
+- Filter by name/halaqah
+
+### Table columns:
+No | Nama Ustadz | Jenis Kelamin | No WA | Asal Pondok Pesantren | Kelas Halaqah | Aksi
+
+### 5 Dummy Ustadz:
+1. Ustadz Ahmad Mukhlas, L, +6281234567001, Ponpes Lirboyo Kediri, Halaqah A
+2. Ustadz Muhammad Hafidz, L, +6281234567002, Ponpes Krapyak Yogyakarta, Halaqah B
+3. Ustadz Abdullah Zaki, L, +6281234567003, Ponpes Gontor Ponorogo, Halaqah C
+4. Ustadzah Fatimah Nur, P, +6281234567004, Ponpes Al-Munawwir Krapyak, Halaqah D
+5. Ustadz Ibrahim Sholeh, L, +6281234567005, Ponpes Tebuireng Jombang, Halaqah E
+
+---
+
+## MENU 3: INPUT SETORAN TAHFIDZ
+
+### Layout:
+- 3 tabs: SABAQ | SABQI | MANZIL (each with different accent color)
+- Filter bar: by Kelas + by Ustadz Pengampu + by Tanggal
+- Table showing existing setoran with edit/delete
+- Add new setoran button
+
+### Input form fields for each type:
+- Tanggal (date picker, default today)
+- Santri (searchable dropdown from santri list)
+- Juz (dropdown 1-30)
+- Nama Surat (dropdown - all 114 surah)
+- Ayat Mulai (number input)
+- Ayat Selesai (number input)
+- Jumlah Baris (number input, 1-15)
+- Catatan (textarea)
+- Kehadiran (radio/select: Hadir 🟢 | Izin 🟡 | Terlambat 🟠 | Alpha 🔴 | Sakit 🔵)
+- Nilai Kelancaran: Display score starting at 100, with [-5] button that decrements by 5 each click (min 0), show current score prominently
+
+### GENERATE COMPREHENSIVE DUMMY SETORAN DATA:
+Create realistic daily setoran records for all 50 santri spanning from January 1, 2024 to today (March 2025). 
+
+Rules for dummy data generation:
+- Each santri has setoran records 5-6 days per week (excluding some Fridays)
+- Students vary greatly in progress:
+  * Fast students (10 students): already memorized 20-25 juz
+  * Average students (25 students): memorized 5-15 juz  
+  * Slow students (15 students): memorized 1-5 juz
+- Sabaq (new memorization): 1-8 lines per session
+- Sabqi (recent review): previous day's new memorization
+- Manzil (long-term review): rotating review of older memorization
+- Nilai kelancaran: mostly 85-100, sometimes 70-80, rarely below 70
+- Kehadiran: 80% Hadir, 5% Izin, 5% Sakit, 5% Terlambat, 5% Alpha
+- Progress should be sequential (juz 1 → 2 → 3, etc.)
+- Each juz = approximately 20 pages = 300 lines
+
+---
+
+## MENU 4: LAPORAN BULANAN
+
+### Layout: Full report page with filter and PDF download
+
+### Filters at top:
+- Select Santri (searchable)
+- Select Bulan
+- Select Tahun
+
+### Report sections (in order):
+
+#### A. HEADER SANTRI
+Show santri info card: Foto placeholder, Nama, Kelas, Halaqah, Ustadz, NISN
+
+#### B. PROGRESS TOTAL (Big circular progress)
+- Besar progress bar/donut chart: XX/30 Juz (percentage)
+- Show: Total Juz Hafal | Total Halaman | Total Baris
+
+#### C. RINGKASAN BULAN INI
+4 metric cards:
+- Hafalan Baru: X juz Y halaman Z baris
+- Hari Hadir: X hari
+- Hari Tidak Hadir: X hari  
+- Rata-rata Nilai: XX.X
+
+#### D. PERBANDINGAN 3 BULAN
+Bar chart comparing: Bulan-2 | Bulan-1 | Bulan Ini
+Metrics: Total baris hafalan per bulan
+
+#### E. RANKING
+- Badge showing: Peringkat ke-X dari 50 santri
+
+#### F. TABEL HARIAN SABAQ/SABQI/MANZIL
+Calendar-style table for current month (date 1-31):
+Columns: Tgl | Sabaq (Surat/Ayat/Baris) | Sabqi (Surat/Ayat/Baris) | Manzil (Surat/Ayat/Baris) | Kehadiran | Nilai
+
+#### G. ANALISIS BARIS HARIAN
+Line chart: Jumlah baris per hari, comparing last month vs current month
+
+#### H. ANALISIS NILAI KELANCARAN
+Line chart: Nilai per hari, comparing last month vs current month
+
+#### I. JUZ YANG SUDAH DIHAFAL
+Visual juz map (grid 1-30): 
+- Green = sudah hafal sempurna
+- Yellow = sedang dihafal
+- Gray = belum
+Show: Total X juz hafal, Y juz belum
+
+#### J. SURAT YANG SUDAH DIHAFAL
+List/tags of memorized surah names
+Total: X surat
+
+#### K. REKAPITULASI KEHADIRAN
+Calendar heatmap (date 1-31) with colors:
+- 🟢 Hadir | 🟡 Izin | 🟠 Terlambat | 🔴 Alpha | 🔵 Sakit | ⬜ Libur
+Summary: Total Hadir X, Tidak Hadir Y
+
+#### L. PDF DOWNLOAD BUTTON
+Prominent button: "📥 Download Laporan PDF"
+Generate PDF with all sections above
+
+---
+
+## MENU 5: DASHBOARD
+
+### Layout: Colorful, vibrant dashboard with multiple chart types
+
+#### A. TOP STATS (4 colored boxes):
+1. 🟢 Total Santri: 50
+2. 🔵 Total Ustadz: 5  
+3. 🟣 Total Kelas Halaqah: 5
+4. 🟠 Total Baris Setoran: [calculated]
+
+#### B. TOP 10 SANTRI TERBAIK
+Leaderboard table with trophy icons 🥇🥈🥉:
+Rank | Nama | Kelas | Pencapaian
+Format pencapaian: "X juz, Y halaman" 
+(15 baris = 1 halaman, 20 halaman = 1 juz)
+Example: 305 halaman → 15 juz, 5 halaman
+
+#### C. TOP 10 SANTRI BUTUH PERHATIAN
+Same format but bottom 10 by achievement
+
+#### D. GRAFIK DISTRIBUSI NILAI
+Grouped bar chart: Last month vs Current month
+X-axis: 0-59 | 60-69 | 70-79 | 80-89 | 90-100
+
+#### E. STATISTIK SETORAN HARIAN
+Stacked bar chart per day of month:
+Sabaq (blue) + Sabqi (green) + Manzil (orange) = total baris
+
+#### F. DISTRIBUSI KELAS
+Grouped bar chart: Last month vs Current month
+X-axis: Kelas 7, 8, 9, 10, 11, 12
+
+#### G. CAPAIAN TAHFIDZ PER KELAS
+Horizontal bar chart showing avg juz per class
+
+#### H. PIE CHART TARGET PENCAPAIAN
+Donut chart:
+- Sudah hafal X% 
+- Dalam proses Y%
+- Belum mulai Z%
+
+#### I. STATISTIK NILAI KELANCARAN
+Line chart showing trend nilai per week
+
+#### J. DISTRIBUSI HAFALAN SANTRI
+Pie/donut chart:
+- 0-1 juz: X santri
+- 2-5 juz: X santri
+- 5-10 juz: X santri
+- 10-20 juz: X santri
+- 20-30 juz: X santri
+
+#### K. PROGRESS TAHFIDZ
+Stacked progress bars per halaqah showing total progress
+
+---
+
+## MENU 6: PENGATURAN
+
+### Sections:
+
+#### A. PROFIL PESANTREN
+- Input: Nama Pesantren (default: "Pesantren Darul Ilmi")
+- Upload Logo (image upload with preview, circular display)
+- Input: Alamat Pesantren
+- Input: No Telpon
+- Save button
+
+#### B. TEMA WARNA
+6 color theme options displayed as clickable swatches:
+1. 🟢 Hijau Islami (emerald/green palette) - DEFAULT
+2. 🔵 Biru Samudra (blue/navy palette)
+3. 🟣 Ungu Majestic (purple/violet palette)  
+4. 🟠 Oranye Semangat (orange/amber palette)
+5. 🌹 Merah Rose (rose/pink palette)
+6. 🩶 Abu Elegan (slate/gray palette)
+
+Show preview of selected theme applied to a mini sidebar mockup.
+Apply theme colors globally to the app using CSS variables or Tailwind config.
+
+---
+
+## UI/UX REQUIREMENTS
+
+### Sidebar Navigation:
+- Fixed left sidebar (collapsible on mobile)
+- App logo + pesantren name at top
+- 6 menu items with icons and colored backgrounds
+- Active state with highlight
+- Bottom: version info
+
+### Color System:
+Use vibrant, distinct colors for each section. NOT monotone.
+- Use gradient backgrounds for cards
+- Colored icons for each metric
+- Status badges with proper colors
+
+### Typography:
+- Headers: Bold, large
+- Use Bahasa Indonesia throughout
+- Number formatting: Use Indonesian locale
+
+### Tables:
+- Striped rows
+- Hover effects
+- Fixed header on scroll
+- Pagination (20 rows per page)
+- Export to Excel button where applicable
+
+### Forms/Modals:
+- Clean modal dialogs for add/edit
+- Form validation with error messages
+- Success/error toast notifications
+- Confirmation dialog for delete
+
+### Charts (using Recharts):
+- All charts must have legends
+- Tooltips on hover
+- Responsive containers
+- Use varied, vibrant colors
+
+### Responsive:
+- Desktop-first but mobile-friendly
+- Collapsible sidebar on mobile
+- Scrollable tables on small screens
+
+---
+
+## CALCULATION RULES (IMPORTANT):
+- 15 baris = 1 halaman
+- 20 halaman = 1 juz (300 baris = 1 juz)
+- Total baris to display as "X juz, Y halaman":
+  * totalBaris / 300 = juz (floor)
+  * remaining baris / 15 = halaman (floor)
+  * remaining baris after halaman = remaining baris
+- Ranking: Sort all santri by total baris DESC
+
+---
+
+## DATA PERSISTENCE:
+Use localStorage to persist:
+- Santri data
+- Ustadz data  
+- Setoran data
+- Settings (pesantren name, logo, theme)
+
+Initialize localStorage with all dummy data on first load.
+
+---
+
+## IMPORTANT IMPLEMENTATION NOTES:
+1. Generate ALL 50 santri dummy data inline in the code
+2. Generate setoran dummy data for at least 6 months of history
+3. Make the nilai kelancaran [-5] button visually prominent with red color
+4. The sabaq/sabqi/manzil tabs should have distinct visual styling
+5. PDF generation should capture all report sections
+6. All dropdowns for santri should be searchable
+7. Date filters should default to current month
+8. The dashboard should auto-calculate all statistics from setoran data
+9. Make the app feel like a professional Islamic education management system
+10. Add subtle Islamic geometric patterns or decorations to headers
+
+Start by creating the complete app with all features. Prioritize getting all 6 menus working with the dummy data. Make it visually stunning with lots of color variation.
